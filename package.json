@@ -1,16 +1,23 @@
 {
   "name": "breath-back",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Rest between sets ends when your own breathing is back, measured with the Presage SmartSpectra SDK.",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test test/",
     "smoke": "node headless-smoke.mjs",
-    "session": "node session.mjs"
+    "session": "node session.mjs",
+    "build": "esbuild app/renderer.mjs --bundle --outfile=app/dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "app": "npm run build && electron ."
   },
   "license": "MIT",
   "dependencies": {
     "@smartspectra/node-sdk": "^3.5.0"
-  }
+  },
+  "devDependencies": {
+    "electron": "^43.8.1",
+    "esbuild": "^0.25.12"
+  },
+  "main": "app/main.cjs"
 }

@@ -3,3 +3,4 @@ test-assets/
 .env
 breath-back-log.jsonl
 *.bak
+app/dist/

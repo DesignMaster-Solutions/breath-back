@@ -10,7 +10,7 @@ A training plan says "rest 90 s". After a hard set that is too short; after an e
 
 ## How it works (plan)
 
-1. **Baseline, 30 s seated.** The app reads your breathing rate and pulse with the SmartSpectra SDK before the workout.
+1. **Baseline, 30 s seated.** The app reads your breathing rate with the SmartSpectra SDK before the workout.
 2. **Set.** You exercise off camera.
 3. **Rest.** You sit back in frame. The rest bar fills as your live breathing rate returns toward *your* baseline; the next set unlocks when it is close enough (or at a cap you choose).
 4. **Log.** Each rest shows how long recovery took, so the plan can be compared week to week.
@@ -22,7 +22,7 @@ It is a pacing aid for everyday training, not a medical device: no diagnosis, no
 - [x] SmartSpectra Node SDK running headless on macOS arm64 (`headless-smoke.mjs`).
 - [x] Rest logic (`src/recovery.mjs`, 4 tests): median baseline, rest bar, unlock after 10 s near baseline, cap, median of the last 3 readings.
 - [x] `session.mjs`: one baseline + one rest from a clip through the SDK, rest bar in the terminal, numbers appended to a local log.
-- [ ] Electron app: consent screen, live camera, the same rest bar on screen.
+- [x] Electron app (`app/`): consent screen first, then the SDK's own camera stream as preview, 30 s warm-up, 30 s baseline, a "Set done: start rest" button, the same rest bar, per-rest numbers saved in the app's local storage with a delete button. Checked end to end by `app/e2e.cjs`, which feeds the real app a fake camera made from a clip.
 - [ ] Demo video with the live signal.
 - [ ] DEV post.
 
@@ -48,11 +48,14 @@ What Breath Back does about it:
 The looped clip restarts face tracking every 45 s, so its spread overstates what a continuous live session gives. Live numbers will replace these once the demo is recorded.
 
 ```bash
+SMARTSPECTRA_API_KEY=... npm run app        # the desktop app, live camera
+npm run build && ffmpeg -i clip.mp4 -pix_fmt yuv420p clip.y4m && \
+  SMARTSPECTRA_API_KEY=... npx electron app/e2e.cjs clip.y4m shot.png 110   # app driven by a clip as the camera
 SMARTSPECTRA_API_KEY=... npm run session -- ./my-clip.mp4   # baseline 60 s (30 s warm-up), then one rest
 npm test
 ```
 
-## Consent and data handling (planned)
+## Consent and data handling
 
 Camera starts only after an explicit on-screen consent. Frames are processed by the SmartSpectra SDK, which needs network access to authenticate each measurement with Presage (see Presage's [telemetry and privacy page](https://smartspectra.presagetech.com/docs/telemetry-and-privacy) for what the SDK itself sends). Breath Back stores only the per-rest numbers (duration, baseline and end breathing rate) locally, never video, and a single button deletes them.
 
