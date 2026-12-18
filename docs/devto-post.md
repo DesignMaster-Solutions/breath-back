@@ -1,5 +1,5 @@
 ---
-title: Breath Back: the rest between sets ends when your breathing is back, not when the timer says so
+title: "Breath Back: the rest between sets ends when your breathing is back, not when the timer says so"
 published: false
 tags: devchallenge, presagechallenge, a11y, wellbeing
 ---
@@ -22,7 +22,7 @@ The Round One winner, [Zwischenzug](https://dev.to/priyanshu_jha_eee132b17e5/zwi
 
 ## Demo
 
-{% embed VIDEO_URL %}
+VIDEO_URL (embed goes here once recorded)
 
 <!-- 1 min recorded with a real person on the live camera (20/12). First 20 s: the rest bar filling after a set and the unlock. -->
 
