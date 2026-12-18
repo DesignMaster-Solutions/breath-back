@@ -37,3 +37,21 @@ test('by default one stray low reading does not start the hold (median of the la
   assert.equal(r.push(20, 9.9).phase, 'recovering'); // raw: the stray 3.1 at 10 s would already unlock here
   assert.equal(r.push(30, 9).phase, 'recovered');
 });
+
+test('cap still ends the rest when the face leaves the frame and readings stop', () => {
+  const r = new RestTracker({ baselineRpm: 14, capSeconds: 120, smooth: 1 });
+  r.push(0, 28);
+  assert.equal(r.tick(60).phase, 'recovering');
+  const s = r.tick(121); // no reading since 0 s: time alone ends it
+  assert.equal(s.phase, 'capped');
+  assert.equal(s.recoverySeconds, null);
+});
+
+test('skip ends the rest by hand and never records a recovery time', () => {
+  const r = new RestTracker({ baselineRpm: 14, smooth: 1 });
+  r.push(0, 28);
+  const s = r.skip(40);
+  assert.equal(s.phase, 'skipped');
+  assert.equal(s.recoverySeconds, null);
+  assert.equal(r.push(50, 14).phase, 'skipped'); // stays ended
+});

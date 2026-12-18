@@ -12,7 +12,7 @@ A training plan says "rest 90 s". After a hard set that is too short; after an e
 
 1. **Baseline, 30 s seated.** The app reads your breathing rate with the SmartSpectra SDK before the workout.
 2. **Set.** You exercise off camera.
-3. **Rest.** You sit back in frame. The rest bar fills as your live breathing rate returns toward *your* baseline; the next set unlocks when it is close enough (or at a cap you choose).
+3. **Rest.** You sit back in frame. The rest bar fills as your live breathing rate returns toward *your* baseline; the next set unlocks when it is close enough (or at the 5-minute cap, which runs on the clock even if you leave the frame; "I'm ready anyway" ends it by hand and is logged as "ended by you").
 4. **Log.** Each rest shows how long recovery took, so the plan can be compared week to week.
 
 It is a pacing aid for everyday training, not a medical device: no diagnosis, no treatment advice, no health decisions.
@@ -20,7 +20,7 @@ It is a pacing aid for everyday training, not a medical device: no diagnosis, no
 ## Status
 
 - [x] SmartSpectra Node SDK running headless on macOS arm64 (`headless-smoke.mjs`).
-- [x] Rest logic (`src/recovery.mjs`, 4 tests): median baseline, rest bar, unlock after 10 s near baseline, cap, median of the last 3 readings.
+- [x] Rest logic (`src/recovery.mjs`, 6 tests): median baseline, rest bar, unlock after 10 s near baseline, cap enforced by the clock with no readings (face out of frame), manual end saved as "skipped", median of the last 3 readings. The app drops readings while the SDK validation status is not OK.
 - [x] `session.mjs`: one baseline + one rest from a clip through the SDK, rest bar in the terminal, numbers appended to a local log.
 - [x] Electron app (`app/`): consent screen first, then the SDK's own camera stream as preview, 30 s warm-up, 30 s baseline, a "Set done: start rest" button, the same rest bar, per-rest numbers saved in the app's local storage with a delete button. Checked end to end by `app/e2e.cjs`, which feeds the real app a fake camera made from a clip.
 - [ ] Demo video with the live signal.

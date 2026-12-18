@@ -43,6 +43,21 @@ export class RestTracker {
     if (t >= this.capSeconds) {
       return (this.done = { phase: 'capped', progress, elapsed: t, recoverySeconds: null });
     }
+    this.progress = progress;
     return { phase: 'recovering', progress, elapsed: t, recoverySeconds: null };
+  }
+
+  /** Clock without a reading (face out of frame, bad light): only the cap can end the rest. */
+  tick(t) {
+    if (this.done) return this.done;
+    const progress = this.progress ?? 0;
+    if (t >= this.capSeconds) return (this.done = { phase: 'capped', progress, elapsed: t, recoverySeconds: null });
+    return { phase: 'recovering', progress, elapsed: t, recoverySeconds: null };
+  }
+
+  /** The person ends the rest by hand; saved as skipped, never as a recovery time. */
+  skip(t) {
+    if (this.done) return this.done;
+    return (this.done = { phase: 'skipped', progress: this.progress ?? 0, elapsed: t, recoverySeconds: null });
   }
 }

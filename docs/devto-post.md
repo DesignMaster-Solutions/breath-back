@@ -17,7 +17,7 @@ I train at home from a coach's plan, and the plan says "rest 90 s". After a hard
 The Round One winner, [Zwischenzug](https://dev.to/priyanshu_jha_eee132b17e5/zwischenzug-your-next-lichess-game-unlocks-when-your-pulse-settles-4d44), locks your next Lichess game until your pulse settles back near your baseline after a loss. Breath Back uses the same idea (a live signal returning to *your* baseline decides when you may go again) in a different place, and adds what training needs:
 
 - **Breathing rate after physical effort, not pulse after frustration.** The question is "have I recovered from this set?", asked 10 to 20 times per workout.
-- **The recovery time is the product, not just the gate.** Each rest is saved as a number (baseline, end rate, seconds to recover, or "capped"). A set that took 40 s to recover in week 1 and 25 s in week 4 is progress you can see.
+- **The recovery time is the product, not just the gate.** Each rest is saved as a number (baseline, end rate, seconds to recover, or "capped" / "ended by you"). A set that took 40 s to recover in week 1 and 25 s in week 4 is progress you can see.
 - **No invented numbers.** If breathing never settles, the rest ends at a 5-minute cap and the log says "capped" with no recovery time.
 
 ## Demo
@@ -40,7 +40,7 @@ Setup is in the README: `npm install`, set `SMARTSPECTRA_API_KEY`, then `npm run
 2. **Baseline, next 30 s.** The median of those readings becomes your baseline.
 3. **Set.** You press "Set done: start rest" and sit back.
 4. **Rest bar.** The bar is driven by the median of the last 3 readings, so one stray low reading cannot end a rest early (there is a unit test for exactly that case). When the smoothed rate stays near your baseline for 10 s, the next set unlocks.
-5. **Fallbacks.** A 5-minute cap ends the rest if breathing never settles, and the rest is logged as "capped". Closing the app stops the SDK cleanly first (an early build crashed on quit with the SDK still running; fixed and checked).
+5. **Fallbacks.** A 5-minute cap ends the rest if breathing never settles, and the rest is logged as "capped". The cap runs on the clock, not on readings, so walking out of frame cannot leave the rest hanging. While the SDK says the face is not usable (out of frame, bad light), readings are dropped and the screen says "readings paused" instead of showing a number. "I'm ready anyway" ends a rest by hand; it is logged as "ended by you", never as a recovery time. Closing the app stops the SDK cleanly first (an early build crashed on quit with the SDK still running; fixed and checked).
 
 Measured in the end-to-end run, with a looped clip as the camera: baselines of 23.3 and 23.7 rpm, rests released after 12 s and 23 s, both saved to the history. Live-camera numbers from the demo recording: LIVE_NUMBERS.
 
