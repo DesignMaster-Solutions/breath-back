@@ -20,7 +20,9 @@ It is a pacing aid for everyday training, not a medical device: no diagnosis, no
 ## Status
 
 - [x] SmartSpectra Node SDK running headless on macOS arm64 (`headless-smoke.mjs`).
-- [ ] Electron app: consent screen, baseline, rest bar, session log.
+- [x] Rest logic (`src/recovery.mjs`, 4 tests): median baseline, rest bar, unlock after 10 s near baseline, cap, median of the last 3 readings.
+- [x] `session.mjs`: one baseline + one rest from a clip through the SDK, rest bar in the terminal, numbers appended to a local log.
+- [ ] Electron app: consent screen, live camera, the same rest bar on screen.
 - [ ] Demo video with the live signal.
 - [ ] DEV post.
 
@@ -32,6 +34,23 @@ SMARTSPECTRA_API_KEY=... node headless-smoke.mjs ./test-assets/face.mp4
 ```
 
 The clip is played at real-time pace (`interframeDelayMs: 33`). Unpaced playback reaches end-of-file before the pulse model finishes downloading, and the run produces breathing but no pulse readings. The test clip is not committed; use any 30-60 s, well-lit, mostly still face video you have the right to use.
+
+## What the SDK readings look like (measured)
+
+On a 45 s clip of one still, seated adult, paced in real time, the first breathing-rate reading came at 17 s and the next ones read 8.1, 5.1, 8.0, 12.4 and 14.8 rpm by 36 s. On the same clip played three times in a row (135 s) single readings ranged from 3.1 to 21.0 rpm, about 3 to 5 s apart at best and up to 23 s apart.
+
+What Breath Back does about it:
+
+- The first 30 s in front of the camera are warm-up and do not count; the baseline is the median of the readings from 30 to 60 s.
+- The rest bar and the unlock use the median of the last 3 readings, so one stray low reading cannot end a rest early (test: `one stray low reading does not start the hold`).
+- If breathing never settles, the rest ends at the cap and the log says "capped" with no recovery time, instead of inventing one.
+
+The looped clip restarts face tracking every 45 s, so its spread overstates what a continuous live session gives. Live numbers will replace these once the demo is recorded.
+
+```bash
+SMARTSPECTRA_API_KEY=... npm run session -- ./my-clip.mp4   # baseline 60 s (30 s warm-up), then one rest
+npm test
+```
 
 ## Consent and data handling (planned)
 

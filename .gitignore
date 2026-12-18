@@ -1,3 +1,5 @@
 node_modules/
 test-assets/
 .env
+breath-back-log.jsonl
+*.bak
