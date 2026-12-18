@@ -24,7 +24,7 @@ It is a pacing aid for everyday training, not a medical device: no diagnosis, no
 - [x] `session.mjs`: one baseline + one rest from a clip through the SDK, rest bar in the terminal, numbers appended to a local log.
 - [x] Electron app (`app/`): consent screen first, then the SDK's own camera stream as preview, 30 s warm-up, 30 s baseline, a "Set done: start rest" button, the same rest bar, per-rest numbers saved in the app's local storage with a delete button. Checked end to end by `app/e2e.cjs`, which feeds the real app a fake camera made from a clip.
 - [ ] Demo video with the live signal.
-- [ ] DEV post.
+- [ ] DEV post (draft in `docs/devto-post.md`; publish with the demo video).
 
 ## Run the headless check
 
